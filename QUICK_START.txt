@@ -1,0 +1,74 @@
+================================================================================
+                    JACQUELINE_LITE - QUICK START GUIDE
+================================================================================
+
+REQUIREMENTS:
+  1. Ollama running: ollama serve
+  2. In JACQUELINE_LITE directory
+
+START:
+  ./run.sh
+  
+  OR: ./venv/bin/python main.py
+
+COMMANDS:
+  hello, hi, etc.     Chat naturally with J-Lite
+  help                Show all commands
+  scan                Detect process anomalies
+  cache               Show cache statistics
+  clear               Clear response cache
+  exit                Shutdown J-Lite
+
+EXAMPLE SESSION:
+  $ ./run.sh
+  J-Lite Online | Use 'help' for commands
+  >> what should I learn?
+  I'd suggest mastering reverse engineering fundamentals next...
+  
+  >> cache
+  Cache: 1/100 | Enabled: True
+  
+  >> what should I learn?
+  I'd suggest mastering reverse engineering fundamentals next...
+  
+  >> exit
+  J-Lite: Shutting down...
+  $
+
+PERFORMANCE:
+  First query:   ~19 seconds (includes model loading)
+  Cached query:  < 1 millisecond (instant)
+  Memory usage:  ~100MB stable
+
+OPTIMIZE:
+  Edit: config.py
+  
+  For speed:    temperature=0.1, num_predict=32
+  For quality:  temperature=0.5, num_predict=96
+
+TEST:
+  ./venv/bin/python benchmark.py
+
+TROUBLESHOOT:
+  "Connection error" → Start ollama: ollama serve
+  "Slow responses"   → First query loads model, normal (~19s)
+  "Timeout"          → Ollama busy, increase timeout in config.py
+
+FILES:
+  config.py               Settings (edit this!)
+  README.md              Full guide
+  OPTIMIZATION_GUIDE.md  Technical details
+  main.py               Main program
+  core/llm.py           LLM + caching
+  memory/memory.json    Your profile
+
+ADVANCED API:
+  from core.llm import ask_llm
+  from adaptation.engine import inject_context
+  
+  response = ask_llm("hello")
+  prompt = inject_context("what should I do?")
+
+================================================================================
+                              Ready to Chat!
+================================================================================
